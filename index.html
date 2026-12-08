@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070c15" />
+    <meta name="description" content="一棵由星光与魔法构成的圣诞树。轻轻旋转视角，看香槟金光带与冬夜雪花交织，许下一个温暖的心愿。" />
+    <title>Noël — 把冬夜，点亮成诗</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="scene" id="scene">
+        <canvas id="christmas-canvas" aria-label="梦幻粒子圣诞树。拖动或方向键旋转，滚轮或加减号缩放，空格暂停或继续。" tabindex="0"></canvas>
+      </div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="header">
+        <a class="brand" href="./" aria-label="Noël 首页">
+          <svg class="brand-star" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2 23.9 14.8 37 20 23.9 24 20 38 15.7 24 3 20 15.7 14.8Z" stroke="currentColor" stroke-width=".8"/><path d="m20 9 2.2 8.5L30 20l-7.8 2.5L20 31l-2.4-8.5L10 20l7.6-2.5Z" fill="currentColor"/><path d="m8 5 1.3 3.5L13 10 9.3 11.3 8 15l-1.3-3.7L3 10l3.7-1.5Z" fill="currentColor" opacity=".5"/></svg>
+          <span class="brand-name">noël<span class="brand-period">.</span></span>
+          <span class="brand-caption">a season of wonder</span>
+        </a>
+        <div class="edition"><span></span> A LITTLE CHRISTMAS MAGIC <span></span></div>
+        <nav class="header-actions" aria-label="场景工具">
+          <button class="icon-button sound-button" id="sound-button" type="button" aria-label="开启冬夜音景" aria-pressed="false" title="开启冬夜音景"><span data-icon="sound-off"></span></button>
+          <span class="tool-divider"></span>
+          <button class="immersive-button" id="fullscreen-button" type="button" aria-label="进入全屏沉浸模式"><span data-icon="expand"></span><span class="immersive-label">沉浸模式</span></button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <p class="eyebrow"><span class="tiny-spark">✧</span> THE SEASON OF WONDER</p>
+          <h1 id="page-title">把冬夜，<br />点亮成诗<span class="title-dot">。</span></h1>
+          <p class="hero-script">Where starlight becomes a wish.</p>
+          <p class="hero-description">让每一颗星光，汇成冬夜的温柔。<br />送你一棵由星辰与心愿织成的圣诞树。</p>
+          <div class="hero-actions">
+            <button class="replay-button" id="replay-button" type="button"><span data-icon="sparkles"></span><span>重播这份魔法</span><span data-icon="arrow-right"></span></button>
+            <button class="pause-button" id="pause-button" type="button" aria-label="暂停动画" aria-pressed="false"><span id="pause-icon" data-icon="pause"></span><span id="pause-label">暂停</span></button>
+          </div>
+          <div class="personal-note"><span class="note-line"></span><span>为平凡的日子，留一点浪漫</span></div>
+        </section>
+
+        <div class="tree-caption" aria-hidden="true"><span class="caption-line"></span><span>MADE OF LIGHT & LITTLE WISHES</span><span class="caption-line"></span></div>
+
+        <section class="atmosphere" aria-label="氛围控制">
+          <div class="settings-panel" id="settings-panel" hidden>
+            <div class="settings-heading"><span>此刻的氛围</span><span class="settings-en">MAKE IT YOURS</span></div>
+            <label class="slider-label" for="glow-slider"><span>星光亮度</span><output id="glow-output">80%</output></label>
+            <input id="glow-slider" type="range" min="0" max="100" value="80" />
+            <div class="setting-row"><label for="orbit-toggle">缓缓环绕</label><button id="orbit-toggle" class="switch" role="switch" type="button" aria-checked="true" aria-label="缓缓环绕"><span></span></button></div>
+            <p class="settings-tip">也可以拖动星空，寻找你喜欢的角度。</p>
+          </div>
+          <div class="atmosphere-bar">
+            <button id="snow-button" type="button" class="atmosphere-button is-active" aria-pressed="true"><span data-icon="snowflake"></span><span>飘雪</span><span class="state-dot"></span></button>
+            <span class="tool-divider"></span>
+            <button id="settings-button" type="button" class="atmosphere-button" aria-label="打开氛围设置" aria-expanded="false" aria-controls="settings-panel"><span data-icon="sliders"></span><span>氛围</span></button>
+          </div>
+          <p class="drag-hint"><span data-icon="mouse"></span><span>拖动旋转 · 滚轮缩放</span></p>
+        </section>
+
+        <div class="scene-message" id="scene-message" role="status" hidden><span data-icon="sparkles"></span><p id="scene-message-text"></p><button id="reload-button" type="button">重新加载</button></div>
+      </main>
+
+      <footer class="footer">
+        <div class="journey" aria-label="星光聚合进度">
+          <div class="journey-heading"><span class="live-dot"></span><span id="phase-label">星光初醒</span><span class="journey-en" id="phase-english">A MOMENT OF WONDER</span></div>
+          <div class="journey-track"><div id="journey-progress"></div></div>
+          <div class="journey-stages"><span class="is-current" data-stage="0">01 <span>星光初醒</span></span><span data-stage="1">02 <span>心愿汇聚</span></span><span data-stage="2">03 <span>璀璨成诗</span></span></div>
+        </div>
+        <p class="footer-wish">May your days be merry & bright.<span>愿所有美好，悄然而至。</span></p>
+        <div class="footer-date"><span>WINTER</span><span>20<span class="date-star">✧</span>26</span></div>
+      </footer>
+      <div class="toast" id="toast" role="status" hidden></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
